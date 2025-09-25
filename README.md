@@ -1,70 +1,217 @@
-# Getting Started with Create React App
+# Building IoT Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based dashboard demonstrating the dc.js framework with synthetic industrial IoT data for building management applications (HVAC, electrical, occupancy, air quality, etc.). Features AI-powered natural language interactions using local Llama models.
 
-## Available Scripts
+## ✨ Features
 
-In the project directory, you can run:
+- **Interactive dc.js Charts**: Temperature, power consumption, occupancy, floor distribution, air quality, and timeline visualizations
+- **Cross-filtering**: All charts are interconnected - selections in one chart filter others
+- **AI-Powered Descriptions**: Chart selections are converted to natural language using local LLM
+- **Text-to-Chart Control**: Use natural language to filter charts (e.g., "temperature 20-25", "show floor 3")
+- **Real-time Building Data**: Synthetic IoT sensor data simulating a 5-floor building
+- **Responsive Design**: Works on desktop, tablet, and mobile devices
+- **Reset Functionality**: Clear all filters with one click
 
-### `npm start`
+## 🚀 Quick Start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### One-Command Setup
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+# Clone and navigate to project (if not already done)
+cd building-iot-dashboard
 
-### `npm test`
+# Install dependencies and start all services
+./start.sh
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Or using npm:
 
-### `npm run build`
+```bash
+npm run setup
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+This will:
+1. ✅ Check Node.js and npm installation
+2. ✅ Install/check Ollama (local LLM server)
+3. ✅ Install all npm dependencies
+4. ✅ Start Ollama server on port 11434
+5. ✅ Download required Llama models (if needed)
+6. ✅ Start React development server on port 3002
+7. ✅ Open your browser to the dashboard
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Manual Setup (Alternative)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+If you prefer to set up manually:
 
-### `npm run eject`
+```bash
+# 1. Install dependencies
+npm install
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+# 2. Install Ollama (macOS)
+brew install ollama
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# 3. Start Ollama server
+ollama serve &
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+# 4. Pull Llama model
+ollama pull llama3:8b
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# 5. Start React app
+PORT=3002 npm start
+```
 
-## Learn More
+## 🛑 Stop Services
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+# Stop all services
+./stop.sh
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+# Or using npm
+npm run stop
+```
 
-### Code Splitting
+## 📊 How to Use
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 1. **Interactive Charts**
+- Click and drag on bar charts to select ranges
+- Click on pie/row chart segments to filter categories
+- All charts update in real-time based on your selections
 
-### Analyzing the Bundle Size
+### 2. **Natural Language Queries**
+Type queries in the text field at the bottom of the right panel:
+- `"temperature between 20-25"` - Filters temperature range
+- `"show floor 3"` - Selects Floor 3 data
+- `"power above 1000"` - Filters power consumption above 1000W
+- `"occupancy 10-30"` - Sets occupancy range
+- `"good air quality"` - Filters to good air quality readings
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### 3. **Reset All Filters**
+- Click the red "Reset All Filters" button at the top-right
 
-### Making a Progressive Web App
+### 4. **Selection History**
+- View all your chart interactions in natural language
+- See AI-generated descriptions of your data selections
+- Track successful and failed text queries
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🔧 Technology Stack
 
-### Advanced Configuration
+- **Frontend**: React 18, dc.js, d3.js, crossfilter2
+- **AI/LLM**: Ollama with Llama 3 models
+- **Data**: Synthetic building IoT sensor data
+- **Styling**: Responsive CSS with mobile-first design
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📁 Project Structure
 
-### Deployment
+```
+building-iot-dashboard/
+├── public/                 # Static assets
+├── src/
+│   ├── components/        # React components
+│   │   ├── BuildingDashboard.js    # Main dashboard
+│   │   ├── SelectionHistory.js     # LLM interaction panel
+│   │   └── *.css                   # Component styles
+│   ├── data/             # Data generation
+│   │   └── iotDataGenerator.js     # Synthetic IoT data
+│   ├── services/         # External services
+│   │   └── llmService.js          # Ollama/LLM integration
+│   └── App.js            # Main app component
+├── start.sh              # Complete setup and start script
+├── stop.sh               # Stop all services script
+└── README.md             # This file
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🤖 LLM Requirements
 
-### `npm run build` fails to minify
+The dashboard uses Ollama for local AI processing:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **Recommended Model**: `llama3:8b` (4.7GB)
+- **Alternative Models**: `llama3.2:latest`, `llama3.2:1b`
+- **Fallback**: Pattern matching when LLM is offline
+
+Models are automatically downloaded by the start script.
+
+## 🌐 API Endpoints
+
+- **React Dashboard**: http://localhost:3002
+- **Ollama API**: http://localhost:11434
+
+## 🐛 Troubleshooting
+
+### Port Already in Use
+The start script automatically finds available ports. If you need to specify:
+```bash
+PORT=3003 npm start  # For React
+ollama serve --port 11435  # For Ollama
+```
+
+### LLM Not Connecting
+1. Ensure Ollama is running: `ollama serve`
+2. Check model availability: `ollama list`
+3. Test API: `curl http://localhost:11434/api/tags`
+
+### Dependencies Issues
+```bash
+# Clear npm cache and reinstall
+rm -rf node_modules package-lock.json
+npm install
+```
+
+## 📝 Example Queries
+
+Try these natural language queries:
+
+**Temperature Control:**
+- "temperature between 18-26"
+- "show hot areas above 24"
+- "temperature below 20"
+
+**Building Zones:**
+- "show floor 1"
+- "floors 2 and 3"
+- "ground floor data"
+
+**Power Management:**
+- "high power usage above 1200"
+- "power consumption 500-1000"
+- "energy efficient zones"
+
+**Occupancy:**
+- "crowded areas above 30 people"
+- "occupancy between 10-25"
+- "empty zones below 5"
+
+**Air Quality:**
+- "good air quality only"
+- "poor air quality areas"
+- "moderate air quality zones"
+
+## 🔄 Development
+
+### Available Scripts
+
+```bash
+npm run setup    # Complete setup and start
+npm run dev      # Same as setup
+npm start        # Start React app only
+npm run build    # Build for production
+npm run test     # Run tests
+npm run stop     # Stop all services
+```
+
+### Adding New Charts
+1. Generate data in `src/data/iotDataGenerator.js`
+2. Create chart in `src/components/BuildingDashboard.js`
+3. Add event handlers for selections
+4. Update LLM service patterns in `src/services/llmService.js`
+
+## 📄 License
+
+This project is for demonstration purposes. Feel free to use and modify as needed.
+
+## 🤝 Contributing
+
+This is a proof-of-concept project. Suggestions and improvements welcome!
+
+---
+
+**Built with ❤️ using React, dc.js, and Llama 3**
